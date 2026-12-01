@@ -16,10 +16,7 @@ DROP TABLE IF EXISTS clientes CASCADE;
 DROP TABLE IF EXISTS usuarios CASCADE;
 DROP TABLE IF EXISTS roles CASCADE;
 
--- ============================================================================
--- 1. SEGURIDAD Y AUDITORÍA (Integrante 1)
--- ============================================================================
-
+-- 1. SEGURIDAD Y AUDITORÍA 
 CREATE TABLE roles (
     id_rol SERIAL PRIMARY KEY,
     nombre_rol VARCHAR(50) NOT NULL UNIQUE,
@@ -48,10 +45,7 @@ CREATE TABLE bitacora (
     fecha_hora TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- ============================================================================
--- 2. CLIENTES Y SUCURSALES (Integrante 2)
--- ============================================================================
-
+-- 2. CLIENTES Y SUCURSALES 
 CREATE TABLE clientes (
     id_cliente SERIAL PRIMARY KEY,
     id_usuario INT UNIQUE REFERENCES usuarios(id_usuario) ON DELETE SET NULL,
@@ -77,10 +71,7 @@ CREATE TABLE sucursales (
     activa BOOLEAN NOT NULL DEFAULT TRUE
 );
 
--- ============================================================================
 -- 3. PAQUETES Y TARIFAS (Integrante 3)
--- ============================================================================
-
 CREATE TABLE tarifas (
     id_tarifa SERIAL PRIMARY KEY,
     nombre_tarifa VARCHAR(80) NOT NULL UNIQUE,
@@ -103,10 +94,7 @@ CREATE TABLE paquetes (
     fecha_registro TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- ============================================================================
 -- 4. ENVÍOS, ESTADOS Y TRAZABILIDAD (Integrantes 4 y 5)
--- ============================================================================
-
 CREATE TABLE estados (
     id_estado SERIAL PRIMARY KEY,
     orden_secuencia INT NOT NULL UNIQUE,
@@ -142,10 +130,7 @@ CREATE TABLE historial_tracking (
     fecha_hora TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- ============================================================================
--- 5. FACTURACIÓN (Integrante 6)
--- ============================================================================
-
+-- 5. FACTURACIÓN 
 CREATE TABLE facturas (
     id_factura SERIAL PRIMARY KEY,
     numero_factura VARCHAR(30) NOT NULL UNIQUE,
@@ -159,19 +144,15 @@ CREATE TABLE facturas (
     fecha_emision TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- ============================================================================
 -- ÍNDICES PARA BÚSQUEDAS Y RENDIMIENTO
--- ============================================================================
 CREATE INDEX idx_envios_tracking ON envios(codigo_tracking);
 CREATE INDEX idx_envios_estado ON envios(id_estado_actual);
 CREATE INDEX idx_historial_envio ON historial_tracking(id_envio);
 CREATE INDEX idx_clientes_documento ON clientes(numero_documento);
 
--- ============================================================================
--- DATOS INICIALES OBLIGATORIOS Y DE PRUEBA
--- ============================================================================
 
--- Roles obligatorios del Proyecto 5
+-- DATOS INICIALES OBLIGATORIOS Y DE PRUEBA
+-- Roles obligatorios del Proyecto 
 INSERT INTO roles (nombre_rol, descripcion) VALUES
 ('Administrador', 'Control total del sistema, usuarios, tarifas, sucursales y reportes'),
 ('Operador', 'Registro de clientes, paquetes, envíos, actualización de tracking y facturación'),
