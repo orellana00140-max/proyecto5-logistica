@@ -20,7 +20,8 @@ export const RUTAS = {
   '/sucursales':        { cargar: () => import('./pages/sucursales/sucursales.js'), roles: STAFF, titulo: 'Sucursales', menu: true },
   '/tarifas':           { cargar: () => import('./pages/tarifas/tarifas.js'), roles: STAFF, titulo: 'Tarifas', menu: true },
   '/reportes':          { cargar: () => import('./pages/reportes/reportes.js'), roles: STAFF, titulo: 'Reportes', menu: true },
-  '/usuarios':          { cargar: () => import('./pages/usuarios/usuarios.js'), roles: [ADMIN], titulo: 'Usuarios', menu: true }
+  '/usuarios':          { cargar: () => import('./pages/usuarios/usuarios.js'), roles: [ADMIN], titulo: 'Usuarios', menu: true },
+  '/bitacora':          { cargar: () => import('./pages/bitacora/bitacora.js'), roles: [ADMIN], titulo: 'Bitácora', menu: true }
 };
 
 export const rutaInicio = (usuario) => (usuario?.rol === CLIENTE ? '#/tracking' : '#/dashboard');
