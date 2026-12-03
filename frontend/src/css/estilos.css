@@ -75,15 +75,8 @@ h3 { border-bottom: 2px solid var(--c-borde); padding-bottom: 0.4rem; }
   letter-spacing: 0.04em;
   color: #f3ead8 !important;
 }
-.barra-superior .navbar-brand::before {
-  content: "";
-  display: inline-block;
-  width: 11px;
-  height: 11px;
-  margin-right: 11px;
-  background: var(--c-acento);
-  transform: rotate(45deg);
-}
+.barra-superior .text-white { color: #f3ead8 !important; }
+
 .barra-superior .text-white { color: #f3ead8 !important; }
 .rol-badge { background: var(--c-acento); color: var(--c-cafe); font-weight: 700; }
 .barra-superior .btn-outline-light { --bs-btn-color: #f3ead8; --bs-btn-border-color: #c9b88f; --bs-btn-hover-bg: #f3ead8; --bs-btn-hover-color: var(--c-cafe); }
