@@ -1,8 +1,13 @@
-
-import { Modal } from 'bootstrap';
+import { crearModal } from '../../components/modal.js';
 import * as servicio from '../../services/paquetes.service.js';
 import { mensajeError } from '../../services/api.js';
 import { escapeHTML } from '../../utils/escapeHTML.js';
+import {
+  validarTexto,
+  validarNumero
+} from '../../utils/validaciones.js';
+
+
 
 let estado = { pagina: 1, busqueda: '' };
 let cache = [];
@@ -119,20 +124,19 @@ async function guardar(e) {
 
   let msg = '';
 
-  if (datos.descripcion.length < 3)
-    msg = 'La descripción debe tener al menos 3 caracteres';
-  else if (datos.peso_kg <= 0)
-    msg = 'El peso debe ser mayor que cero';
-  else if (datos.largo_cm <= 0 || datos.ancho_cm <= 0 || datos.alto_cm <= 0)
-    msg = 'Las dimensiones deben ser mayores que cero';
-  else if (datos.valor_declarado < 0)
-    msg = 'El valor declarado no puede ser negativo';
-
-  if (msg) {
-    err.textContent = msg;
-    err.classList.remove('d-none');
-    return;
-  }
+if (!validarTexto(datos.descripcion, 3, 255)) {
+  msg = 'La descripción debe tener entre 3 y 255 caracteres';
+} else if (!validarNumero(f.peso_kg.value, 0.01)) {
+  msg = 'El peso debe ser mayor que cero';
+} else if (!validarNumero(f.largo_cm.value, 0.01)) {
+  msg = 'El largo debe ser mayor que cero';
+} else if (!validarNumero(f.ancho_cm.value, 0.01)) {
+  msg = 'El ancho debe ser mayor que cero';
+} else if (!validarNumero(f.alto_cm.value, 0.01)) {
+  msg = 'El alto debe ser mayor que cero';
+} else if (!validarNumero(f.valor_declarado.value, 0)) {
+  msg = 'El valor declarado no puede ser negativo';
+}
 
   try {
     if (id) await servicio.actualizar(id, datos);
@@ -262,7 +266,7 @@ export function render(contenedor) {
     </div>
   `;
 
-  modal = new Modal(el.querySelector('#modalPaquete'));
+ modal = crearModal(el.querySelector('#modalPaquete'));
 
   el.querySelector('#btnNuevo').onclick = () => abrirModal(null);
   el.querySelector('#formPaquete').addEventListener('submit', guardar);
