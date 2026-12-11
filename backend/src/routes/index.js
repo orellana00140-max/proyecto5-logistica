@@ -1,7 +1,5 @@
 const router = require('express').Router();
 
-// Todos los módulos ya están conectados aquí. NADIE necesita editar este archivo:
-// cada persona trabaja dentro de su propio archivo routes/<modulo>.routes.js
 router.use('/auth', require('./auth.routes'));
 router.use('/usuarios', require('./usuarios.routes'));
 router.use('/roles', require('./roles.routes'));
